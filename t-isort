@@ -1,0 +1,13 @@
+[1mdiff --git a/setup.cfg b/setup.cfg[m
+[1mindex 224572d..9f5507e 100644[m
+[1m--- a/setup.cfg[m
+[1m+++ b/setup.cfg[m
+[36m@@ -19,6 +19,8 @@[m [mpython_requires = >=3.10[m
+ [m
+ install_requires =[m
+     click[m
+[32m+[m[32m    pandas[m
+[32m+[m[32m    numpy[m
+ [m
+ [options.extras_require][m
+ test =[m

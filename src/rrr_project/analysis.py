@@ -8,27 +8,29 @@ def load_data(file):
     df = pd.read_csv(file, dtype={"行業代碼": str})
 
     # 將中文欄位重新命名
-    df = df.rename(columns={
-        "行業代碼": "industry_code",
-        "行業別": "industry",
-        "資料期(民國年)": "period",
-        "統計值(金額)": "revenue"
-    })
+    df = df.rename(
+        columns={
+            "行業代碼": "industry_code",
+            "行業別": "industry",
+            "資料期(民國年)": "period",
+            "統計值(金額)": "revenue",
+        }
+    )
 
     # 民國年月轉換為西元日期
     period = df["period"].astype(int)
-    df["date"] = pd.to_datetime({
-        "year": period // 100 + 1911,
-        "month": period % 100,
-        "day": 1
-    })
+    df["date"] = pd.to_datetime(
+        {"year": period // 100 + 1911, "month": period % 100, "day": 1}
+    )
 
     # 營業額單位由千元轉換為億元
     df["revenue"] = pd.to_numeric(df["revenue"]) / 100000
 
-    return df[
-        ["industry_code", "industry", "date", "revenue"]
-    ].sort_values(["industry", "date"]).reset_index(drop=True)
+    return (
+        df[["industry_code", "industry", "date", "revenue"]]
+        .sort_values(["industry", "date"])
+        .reset_index(drop=True)
+    )
 
 
 def descriptive_stats(df, industry):
@@ -40,9 +42,7 @@ def descriptive_stats(df, industry):
 
 def trend_analysis(df, industry):
     """計算月營業額、移動平均及年成長率"""
-    trend = df.loc[
-        df["industry"] == industry, ["date", "revenue"]
-    ].sort_values("date")
+    trend = df.loc[df["industry"] == industry, ["date", "revenue"]].sort_values("date")
 
     # 建立每月時間序列
     trend = trend.set_index("date").asfreq("MS")
@@ -51,9 +51,7 @@ def trend_analysis(df, industry):
     trend["ma12"] = trend["revenue"].rolling(12).mean()
 
     # 與去年同月相比的成長率（%）
-    trend["yoy"] = (
-        trend["revenue"] / trend["revenue"].shift(12) - 1
-    ) * 100
+    trend["yoy"] = (trend["revenue"] / trend["revenue"].shift(12) - 1) * 100
 
     return trend.reset_index()
 
@@ -64,12 +62,8 @@ def industry_comparison(df, month, industries):
 
     # 篩選月份及指定行業
     result = df.loc[
-        (df["date"] == date)
-        & df["industry"].isin(industries),
-        ["industry", "revenue"]
+        (df["date"] == date) & df["industry"].isin(industries), ["industry", "revenue"]
     ]
 
     # 依營業額由高至低排列
-    return result.sort_values(
-        "revenue", ascending=False
-    ).reset_index(drop=True)
+    return result.sort_values("revenue", ascending=False).reset_index(drop=True)

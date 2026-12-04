@@ -6,31 +6,31 @@ import pandas as pd
 import pytest
 
 from rrr_project.analysis import (
-    load_data,
     descriptive_stats,
-    trend_analysis,
     industry_comparison,
+    load_data,
+    trend_analysis,
 )
 
 
 @pytest.fixture
 def sample_data():
     """建立營業額已知的測試資料"""
-    return pd.DataFrame({
-        "industry_code": ["47"] * 24 + ["56"],
-        "industry": ["零售業"] * 24 + ["餐飲業"],
-        "date": list(pd.date_range(
-            "2024-01-01", periods=24, freq="MS"
-        )) + [pd.Timestamp("2025-12-01")],
-        "revenue": [100.0] * 12 + [120.0] * 12 + [50.0]
-    })
+    return pd.DataFrame(
+        {
+            "industry_code": ["47"] * 24 + ["56"],
+            "industry": ["零售業"] * 24 + ["餐飲業"],
+            "date": list(pd.date_range("2024-01-01", periods=24, freq="MS"))
+            + [pd.Timestamp("2025-12-01")],
+            "revenue": [100.0] * 12 + [120.0] * 12 + [50.0],
+        }
+    )
 
 
 def test_load_data():
     """測試日期轉換與金額單位轉換"""
     csv = StringIO(
-        "行業代碼,行業別,資料期(民國年),統計值(金額)\n"
-        "47,零售業,11401,10000000\n"
+        "行業代碼,行業別,資料期(民國年),統計值(金額)\n" "47,零售業,11401,10000000\n"
     )
 
     df = load_data(csv)
@@ -62,11 +62,7 @@ def test_trend_analysis(sample_data):
 
 def test_industry_comparison(sample_data):
     """測試行業篩選及營業額排序"""
-    result = industry_comparison(
-        sample_data,
-        "2025-12",
-        ["零售業", "餐飲業"]
-    )
+    result = industry_comparison(sample_data, "2025-12", ["零售業", "餐飲業"])
 
     assert len(result) == 2
     assert result.iloc[0]["industry"] == "零售業"

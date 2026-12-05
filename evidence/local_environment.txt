@@ -1,0 +1,59 @@
+c7b1acb3be178edfa0340d60f7d82462743fad29
+ M .gitignore
+ M compose.yaml
+?? .env.example
+?? evidence/
+?? tests/integration/test_output_agreement.py
+/home/mort9835/rrr_project/.venv/bin/python
+Python 3.12.3
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+astroid==4.4.0
+black==26.10.1
+build==1.6.1
+certifi==2026.11.20
+click==8.1.3
+coverage==7.18.0
+dill==0.4.1
+fastapi==0.165.1
+flake8==7.5.0
+flake8-print==5.0.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.21
+iniconfig==2.3.1
+isort==9.0.2
+mccabe==0.7.0
+mypy_extensions==1.2.0
+numpy==2.5.5
+opentelemetry-api==1.45.3
+packaging==26.4
+pandas==3.1.2
+pathspec==1.1.1
+pip-tools==7.7.0
+platformdirs==4.14.9
+pluggy==1.7.0
+pycodestyle==2.15.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyflakes==4.1.0
+Pygments==2.21.0
+pylint==4.1.5
+pyproject_hooks==1.3.3
+pytest==9.2.0
+pytest-cov==7.1.0
+python-dateutil==4.0.0
+python-multipart==0.0.34
+pytokens==0.4.1
+-e git+ssh://git@github.com/sparrom871-dot/rrr_project.git@c7b1acb3be178edfa0340d60f7d82462743fad29#egg=rrr_project
+setuptools==84.2.1
+starlette==1.10.0
+tomlkit==0.15.3
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+uvicorn==0.55.0
+wheel==0.48.0
+6039c830287bd0fdca13cb7fe4a468c078819d0190412fa8c72d579bd37eb4fc  data/sample.csv

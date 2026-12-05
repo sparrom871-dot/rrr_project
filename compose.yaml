@@ -23,7 +23,7 @@ services:
 
   frontend:
     # 從 GitHub 固定版本建置
-    build: https://github.com/sparrom871-dot/rrr_project_frontend.git#v0.1.0
+    build: https://github.com/sparrom871-dot/rrr_project_frontend.git#v0.1.1
 
     ports:
       - "127.0.0.1:8501:8501"

@@ -1,0 +1,1 @@
+Files evidence/local_run1.json and evidence/docker_run.json are identical

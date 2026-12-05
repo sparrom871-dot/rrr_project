@@ -1,0 +1,37 @@
+services:
+  backend:
+    image: sparrom871/rrr_project:0.2.1
+
+    entrypoint: ["uvicorn"]
+
+    command:
+      - rrr_project.api:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    # 檢查後端 API 是否就緒
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  frontend:
+    # 從 GitHub 固定版本建置
+    build: https://github.com/sparrom871-dot/rrr_project_frontend.git#v0.1.0
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      BACKEND_URL: http://backend:8000
+
+    # 等待後端健康檢查通過
+    depends_on:
+      backend:
+        condition: service_healthy

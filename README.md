@@ -214,6 +214,13 @@ GitHub Actions 在 Push 和 Pull Request 時執行測試及程式品質檢查。
 - [Backend Docker Release CI](https://github.com/sparrom871-dot/rrr_project/actions/runs/47488846493)
 - [Frontend Docker Release CI](https://github.com/sparrom871-dot/rrr_project_frontend/actions/runs/47497934395)
 
+
+- [Tested Commit](https://github.com/sparrom871-dot/rrr_project/commit/ab8ea02702bfef3427aaa57e82cdc311b6a0dd60)
+- [Final CI - All Tests Passed](https://github.com/sparrom871-dot/rrr_project/actions/runs/47500271570)
+- [Final Project PR #6](https://github.com/sparrom871-dot/rrr_project/pull/6)
+
+
+
 ## 15. Repeatability and Replicability
 
 使用相同的 sample.csv 和分析程式進行比較。
